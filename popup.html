@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Scroll</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <header class="header">
+      <span class="logo">⟳</span>
+      <h1>Auto Scroll</h1>
+      <span id="statusBadge" class="badge badge--stopped">已停止</span>
+    </header>
+
+    <!-- 进度条 -->
+    <div class="progress-wrap">
+      <div id="progressBar" class="progress-bar">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <span id="progressText" class="progress-text">0%</span>
+    </div>
+
+    <!-- 模式选择 -->
+    <section class="section">
+      <label class="section-label">滚动模式</label>
+      <div class="mode-group">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="smooth" checked />
+          <span class="mode-card">
+            <span class="mode-icon">〜</span>
+            <span class="mode-name">平滑</span>
+            <span class="mode-desc">连续滑动</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="step" />
+          <span class="mode-card">
+            <span class="mode-icon">↓</span>
+            <span class="mode-name">分步</span>
+            <span class="mode-desc">按屏翻页</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 方向 -->
+    <section class="section">
+      <label class="section-label">滚动方向</label>
+      <div class="direction-group">
+        <button id="btnDown" class="dir-btn dir-btn--active" data-dir="down">↓ 向下</button>
+        <button id="btnUp" class="dir-btn" data-dir="up">↑ 向上</button>
+      </div>
+    </section>
+
+    <!-- 平滑模式参数 -->
+    <div id="smoothConfig">
+      <section class="section">
+        <label class="section-label">
+          滚动速度
+          <span id="speedValue" class="value-badge">2 px</span>
+        </label>
+        <input type="range" id="speedRange" class="slider" min="1" max="20" value="2" step="1" />
+        <div class="slider-hints"><span>慢</span><span>快</span></div>
+      </section>
+
+      <section class="section">
+        <label class="section-label">
+          刷新间隔
+          <span id="intervalValue" class="value-badge">50 ms</span>
+        </label>
+        <input type="range" id="intervalRange" class="slider" min="10" max="200" value="50" step="10" />
+        <div class="slider-hints"><span>流畅</span><span>省电</span></div>
+      </section>
+    </div>
+
+    <!-- 分步模式参数 -->
+    <div id="stepConfig" class="hidden">
+      <section class="section">
+        <label class="section-label">
+          翻页间隔
+          <span id="stepIntervalValue" class="value-badge">3 s</span>
+        </label>
+        <input type="range" id="stepIntervalRange" class="slider" min="1" max="30" value="3" step="1" />
+        <div class="slider-hints"><span>1s</span><span>30s</span></div>
+      </section>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="btnToggle" class="btn btn--primary">▶ 开始滚动</button>
+      <button id="btnScrollTop" class="btn btn--ghost" title="回到顶部">⤒ 顶部</button>
+      <button id="btnScrollBottom" class="btn btn--ghost" title="跳到底部">⤓ 底部</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
